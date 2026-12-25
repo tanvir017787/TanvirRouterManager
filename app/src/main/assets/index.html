@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101311"><title>Tanvir Router Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d100f;color:#f4f5f1;font-family:Arial,'Noto Sans Bengali',sans-serif}
+header{padding:20px 18px;background:#101311;border-bottom:1px solid #292e2b;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:21px;margin:0}small,.muted{color:#9ba49e}.wrap{padding:18px;max-width:650px;margin:auto}
+.card{background:#171d19;border:1px solid #303a33;border-radius:22px;padding:20px;margin-bottom:15px}
+.hero{text-align:center;padding:24px 18px}.router{font-size:48px;margin:5px}.green{color:#65d6a2}.status{font-size:14px;margin-top:10px}
+button{border:0;border-radius:14px;padding:14px 16px;background:#66d6a3;color:#102018;font-weight:bold;font-size:15px;width:100%;margin-top:10px}
+.secondary{background:#252d28;color:#f3f5f2;border:1px solid #3b453e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#111613;border:1px solid #303a33;border-radius:17px;padding:16px;min-height:100px}
+.tile b{display:block;margin-bottom:8px}.tile span{font-size:13px;color:#aab3ad}
+input{width:100%;padding:13px;border-radius:12px;background:#0e1310;color:white;border:1px solid #47534b;font-size:16px;margin-top:8px}
+.note{font-size:13px;line-height:1.6;color:#aab3ad}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:7px}
+</style></head><body>
+<header><h1>Tanvir Router Manager</h1><span class="muted">MW306R</span></header>
+<main class="wrap">
+<section class="card hero">
+<div class="router">📶</div><h2>Mercusys MW306R</h2>
+<div class="muted" id="addr">192.168.1.1</div>
+<div class="status"><span class="dot" id="dot"></span><span id="status">রাউটার পরীক্ষা করা হয়নি</span></div>
+<button onclick="Android.openAdmin()">Open Router Admin ↗</button>
+<button class="secondary" onclick="Android.checkRouter()">রাউটার সংযোগ পরীক্ষা</button>
+</section>
+<section class="card">
+<h3>Quick Access</h3><div class="grid">
+<div class="tile" onclick="admin()"><b>🌐 Internet</b><span>WAN / Internet সেটিংস</span></div>
+<div class="tile" onclick="admin()"><b>📡 Wi-Fi</b><span>নাম ও পাসওয়ার্ড</span></div>
+<div class="tile" onclick="admin()"><b>📱 Devices</b><span>Connected clients</span></div>
+<div class="tile" onclick="admin()"><b>🛡 Security</b><span>Access control</span></div>
+<div class="tile" onclick="admin()"><b>🔁 Reboot</b><span>Router system tools</span></div>
+<div class="tile" onclick="admin()"><b>⚙ Settings</b><span>অন্যান্য সেটিংস</span></div>
+</div><p class="note">Quick Access-এর প্রতিটি অপশন রাউটারের আসল Admin পেজ খুলবে। সেখানে লগইন করে সংশ্লিষ্ট সেটিংস নির্বাচন করতে হবে।</p>
+</section>
+<section class="card">
+<h3>Router Address</h3><label class="note" for="ip">তোমার রাউটারের Admin IP / Hostname</label>
+<input id="ip" value="192.168.1.1" placeholder="192.168.1.1">
+<button class="secondary" onclick="save()">ঠিকানা সংরক্ষণ</button>
+</section>
+<section class="card">
+<h3>গুরুত্বপূর্ণ তথ্য</h3>
+<p class="note">এই সংস্করণটি Original Firmware-এর জন্য একটি নিরাপদ Dashboard ও Admin shortcut। এটি CPU/RAM/Flash, লাইভ Download/Upload speed বা ডিভাইস ব্লক করার তথ্য নিজে থেকে দেখায় না। এসবের জন্য রাউটারের firmware-এ সমর্থিত API বা নির্দিষ্ট পদ্ধতি প্রয়োজন। অ্যাপটি তোমার Admin password সংরক্ষণ করে না।</p>
+</section>
+<p class="note" style="text-align:center">Tanvir Router Manager • Version 1.0</p>
+</main>
+<script>
+function admin(){Android.openAdmin()}
+function save(){let v=document.getElementById('ip').value.trim();Android.saveAddress(v);document.getElementById('addr').textContent=v;alert('Router address saved')}
+function setRouterStatus(ok){document.getElementById('dot').style.background=ok?'#65d6a2':'#ff7272';document.getElementById('status').textContent=ok?'রাউটার পাওয়া গেছে • Admin page reachable':'রাউটারে সংযোগ পাওয়া যায়নি';}
+window.onload=()=>{let a=Android.getAddress();document.getElementById('ip').value=a;document.getElementById('addr').textContent=a;};
+</script></body></html>

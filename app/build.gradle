@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tanvir.routermanager'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.tanvir.routermanager'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
